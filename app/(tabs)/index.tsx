@@ -1,98 +1,137 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from "react";
+import { Button, Image, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+function Tarjeta({ titulo, descripcion }: { titulo: string; descripcion: string }) {
+  return(
+    <View style={styles.tarjeta}>
+      <Text style={styles.tituloTarjeta}>{titulo}</Text>
+      <Text>{descripcion}</Text>
+    </View>
+  );
+}
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+function Badge({ texto }: { texto: string }) {
+  return(
+    <View style={styles.badge}>
+      <Text style={styles.badgeTexto}>{texto}</Text>
+    </View>
+  );
+}
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+export default function HomeScreen(){
+
+  const [estado, setEstado] = useState("Disponible");
+
+  return(
+
+    <ScrollView style={styles.container}>
+
+      <Image
+        source={require("../../assets/images/react-logo.png")}
+        style={styles.imagen}
+      />
+
+      <Text style={styles.titulo}>Mi Aplicación</Text>
+
+      <Text style={styles.subtitulo}>
+        Ejercicio React Native
+      </Text>
+
+      <Text style={styles.estado}>
+        Estado: {estado}
+      </Text>
+
+      <Button
+        title="Cambiar Estado"
+        onPress={()=>setEstado("Ocupado")}
+      />
+
+      <TextInput placeholder="Nombre" style={styles.input}/>
+      <TextInput placeholder="Apellido" style={styles.input}/>
+      <TextInput placeholder="Correo" keyboardType="email-address" style={styles.input}/>
+
+      <Tarjeta
+        titulo="Tarjeta 1"
+        descripcion="Información importante"
+      />
+
+      <Tarjeta
+        titulo="Tarjeta 2"
+        descripcion="Otra información"
+      />
+
+      <View style={styles.badges}>
+        <Badge texto="Activo"/>
+        <Badge texto="Nuevo"/>
+        <Badge texto="Premium"/>
+      </View>
+
+    </ScrollView>
+
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+
+container:{
+padding:20
+},
+
+imagen:{
+width:150,
+height:150,
+alignSelf:"center",
+marginBottom:20
+},
+
+titulo:{
+fontSize:24,
+fontWeight:"bold",
+textAlign:"center"
+},
+
+subtitulo:{
+textAlign:"center",
+marginBottom:20
+},
+
+estado:{
+textAlign:"center",
+marginBottom:10
+},
+
+input:{
+borderWidth:1,
+padding:10,
+marginTop:10
+},
+
+tarjeta:{
+borderWidth:1,
+padding:15,
+marginTop:15,
+borderRadius:10
+},
+
+tituloTarjeta:{
+fontWeight:"bold",
+marginBottom:5
+},
+
+badges:{
+flexDirection:"row",
+justifyContent:"space-around",
+marginTop:20
+},
+
+badge:{
+backgroundColor:"gray",
+padding:10,
+borderRadius:5
+},
+
+badgeTexto:{
+color:"white"
+}
+
 });
